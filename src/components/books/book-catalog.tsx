@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Container } from "@/components/ui/container";
-import { getCatalogBooks, type Book } from "@/lib/books";
+import { getPublicBooks, type Book } from "@/lib/books";
 
 export function BookCatalog() {
   const [books, setBooks] = useState<Book[]>([]);
@@ -12,7 +12,7 @@ export function BookCatalog() {
 
   useEffect(() => {
     let isMounted = true;
-    getCatalogBooks()
+    getPublicBooks()
       .then((result) => {
         if (isMounted) {
           setBooks(result);
@@ -76,6 +76,17 @@ export function BookCatalog() {
                 className="flex flex-col rounded-3xl border border-line bg-white p-6 shadow-[0_24px_70px_-48px_rgba(32,43,37,0.35)]"
                 key={book.id}
               >
+                {book.image ? (
+                  <img
+                    alt={`Cover of ${book.title}`}
+                    className="mb-5 aspect-[4/5] w-full rounded-2xl object-cover"
+                    src={book.image}
+                  />
+                ) : (
+                  <div className="mb-5 grid aspect-[4/5] w-full place-items-center rounded-2xl bg-[#f0f1e9] text-sm text-muted">
+                    No cover image
+                  </div>
+                )}
                 <span className="w-fit rounded-full bg-[#e9eee5] px-3 py-1 text-xs font-medium text-brand">
                   {book.category}
                 </span>
@@ -91,7 +102,7 @@ export function BookCatalog() {
                 <div className="mt-auto flex items-center justify-between gap-3 pt-6">
                   <span className="text-sm font-medium text-muted">
                     {book.availableCopies === 0
-                      ? "Currently unavailable"
+                      ? "Not Available"
                       : `${book.availableCopies} available`}
                   </span>
                   <Link

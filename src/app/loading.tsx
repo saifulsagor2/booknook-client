@@ -8,6 +8,11 @@ export default function Loading() {
       className="flex flex-1 items-center py-16 sm:py-24"
     >
       <Container>
+        <div
+          aria-label="Loading"
+          className="mb-6 h-10 w-10 animate-spin rounded-full border-4 border-[#dfe6dc] border-t-brand"
+          role="status"
+        />
         <div className="h-4 w-44 animate-pulse rounded-full bg-[#e4e6dc]" />
         <div className="mt-6 h-12 max-w-xl animate-pulse rounded-xl bg-[#e4e6dc]" />
         <div className="mt-3 h-12 max-w-md animate-pulse rounded-xl bg-[#e4e6dc]" />

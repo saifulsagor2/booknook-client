@@ -1,5 +1,4 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { API_BASE_URL } from "@/lib/api";
 
 function redirectToLogin(request: NextRequest) {
   const loginUrl = new URL("/login", request.url);
@@ -9,6 +8,13 @@ function redirectToLogin(request: NextRequest) {
 }
 
 export async function proxy(request: NextRequest) {
+  if (
+    request.nextUrl.pathname === "/books" ||
+    request.nextUrl.pathname === "/catalog"
+  ) {
+    return NextResponse.next();
+  }
+
   const cookie = request.headers.get("cookie");
   if (!cookie) {
     return redirectToLogin(request);
@@ -16,7 +22,7 @@ export async function proxy(request: NextRequest) {
 
   let response: Response;
   try {
-    response = await fetch(`${API_BASE_URL}/api/auth/get-session`, {
+    response = await fetch(new URL("/api/auth/get-session", request.url), {
       cache: "no-store",
       headers: { cookie },
     });

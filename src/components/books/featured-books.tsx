@@ -1,34 +1,50 @@
-import { BookCard } from "@/components/books/book-card";
+"use client";
 
-const featuredBooks = [
-  {
-    title: "The Quiet Between Tides",
-    author: "Mira Ellery",
-    category: "Fiction",
-    theme: "forest" as const,
-    coverLine: "where the shore remembers",
-  },
-  {
-    title: "A Map of Small Things",
-    author: "Jonah Wren",
-    category: "Reflection",
-    theme: "clay" as const,
-    coverLine: "notes for the curious",
-  },
-  {
-    title: "The Long Way Home",
-    author: "Elia Rowan",
-    category: "Adventure",
-    theme: "gold" as const,
-    coverLine: "a story of finding your way",
-  },
-];
+import { useEffect, useState } from "react";
+import { BookCard } from "@/components/books/book-card";
+import { getLatestBooks, type Book } from "@/lib/books";
 
 export function FeaturedBooks() {
+  const [books, setBooks] = useState<Book[]>([]);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    getLatestBooks()
+      .then((result) => {
+        if (active) setBooks(result);
+      })
+      .catch((loadError: unknown) => {
+        if (active) {
+          setError(loadError instanceof Error ? loadError.message : "Latest books could not be loaded.");
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (error) {
+    return (
+      <p className="rounded-xl bg-[#fff0ed] px-4 py-3 text-sm text-[#913f31]" role="alert">
+        {error}
+      </p>
+    );
+  }
+  if (books.length === 0) {
+    return <p className="text-sm text-muted">Loading new arrivals...</p>;
+  }
   return (
     <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
-      {featuredBooks.map((book) => (
-        <BookCard key={book.title} {...book} />
+      {books.map((book) => (
+        <BookCard
+          author={book.author}
+          category={book.category}
+          image={book.image}
+          id={book.id}
+          key={book.id}
+          title={book.title}
+        />
       ))}
     </div>
   );

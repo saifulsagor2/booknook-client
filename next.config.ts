@@ -12,8 +12,28 @@ const nextConfig: NextConfig = {
 
     return [
       {
-        source: "/api/:path*",
-        destination: `${API_BASE_URL}/api/:path*`,
+        source: "/api/books",
+        destination: `${API_BASE_URL}/api/books`,
+      },
+      {
+        source: "/api/books/:path*",
+        destination: `${API_BASE_URL}/api/books/:path*`,
+      },
+      {
+        source: "/api/borrows",
+        destination: `${API_BASE_URL}/api/borrows`,
+      },
+      {
+        source: "/api/borrows/:path*",
+        destination: `${API_BASE_URL}/api/borrows/:path*`,
+      },
+      {
+        source: "/api/me",
+        destination: `${API_BASE_URL}/api/me`,
+      },
+      {
+        source: "/api/uploads/image",
+        destination: `${API_BASE_URL}/api/uploads/image`,
       },
     ];
   },

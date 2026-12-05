@@ -2,14 +2,40 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Container } from "@/components/ui/container";
 import { authClient } from "@/lib/auth-client";
+import { toast } from "sonner";
+
+const THEME_STORAGE_KEY = "booknook-theme";
+const THEME_CHANGE_EVENT = "booknook-theme-change";
+
+function subscribeToTheme(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(THEME_CHANGE_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(THEME_CHANGE_EVENT, onChange);
+  };
+}
+
+function getThemeSnapshot(): "light" | "dark" {
+  const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+  if (savedTheme === "light" || savedTheme === "dark") {
+    return savedTheme;
+  }
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+}
+
+function getServerThemeSnapshot(): "light" {
+  return "light";
+}
 
 const navigation = [
-  { href: "/#discover", label: "Discover" },
-  { href: "/catalog", label: "Borrow books" },
-  { href: "/#about", label: "Our nook" },
+  { href: "/", label: "Home" },
+  { href: "/books", label: "All Books" },
 ];
 
 function BrandMark() {
@@ -34,10 +60,26 @@ function BrandMark() {
 export function SiteNavbar() {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
+  const theme = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [isSigningOut, setIsSigningOut] = useState(false);
   const [signOutError, setSignOutError] = useState("");
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+  }, [theme]);
+
+  const toggleTheme = () => {
+    const nextTheme = theme === "light" ? "dark" : "light";
+    window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    document.documentElement.classList.toggle("dark", nextTheme === "dark");
+    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
+  };
 
   const handleSignOut = async () => {
     setIsSigningOut(true);
@@ -54,6 +96,7 @@ export function SiteNavbar() {
       setProfileMenuOpen(false);
       router.replace("/");
       router.refresh();
+      toast.success("Signed out successfully.");
     } catch {
       setSignOutError("We couldn't sign you out. Please try again.");
     } finally {
@@ -71,6 +114,18 @@ export function SiteNavbar() {
           onClick={() => setProfileMenuOpen((isOpen) => !isOpen)}
           type="button"
         >
+          {session.user.image ? (
+            <img
+              alt=""
+              className="h-8 w-8 rounded-full object-cover"
+              referrerPolicy="no-referrer"
+              src={session.user.image}
+            />
+          ) : (
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-[#dfe8dc] text-xs font-semibold text-brand">
+              {(session.user.name || session.user.email || "R").charAt(0).toUpperCase()}
+            </span>
+          )}
           {session.user.name || session.user.email}
           <svg
             aria-hidden="true"
@@ -101,6 +156,12 @@ export function SiteNavbar() {
                 {session.user.email}
               </p>
             </div>
+            <Link
+              className="rounded-full px-3 py-2 text-sm font-medium text-muted hover:bg-[#edf0e9] hover:text-brand"
+              href="/add-book"
+            >
+              Add Book
+            </Link>
             <Link
               className="block rounded-xl px-3 py-2.5 text-sm font-medium text-foreground hover:bg-[#f0f1e9]"
               href="/profile"
@@ -173,6 +234,15 @@ export function SiteNavbar() {
           </span>
         </Link>
 
+        <button
+          aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
+          className="mr-auto ml-4 hidden min-h-10 min-w-10 place-items-center rounded-full border border-line text-brand lg:grid"
+          onClick={toggleTheme}
+          type="button"
+        >
+          {theme === "light" ? "☾" : "☀"}
+        </button>
+
         <nav aria-label="Main navigation" className="hidden items-center gap-3 lg:flex">
           {navigation.map((item) => (
             <Link
@@ -239,6 +309,14 @@ export function SiteNavbar() {
           id="mobile-navigation"
         >
           <Container className="flex flex-col gap-1">
+            <button
+              aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
+              className="mb-2 min-h-10 self-start rounded-full border border-line px-4 text-sm font-semibold text-brand"
+              onClick={toggleTheme}
+              type="button"
+            >
+              {theme === "light" ? "Dark theme" : "Light theme"}
+            </button>
             {navigation.map((item) => (
               <Link
                 className="rounded-xl px-4 py-3 text-sm font-medium text-foreground hover:bg-[#f0f1e9]"

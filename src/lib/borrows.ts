@@ -8,9 +8,14 @@ export type Borrow = {
     author: string;
     category: string;
     description: string;
+    image?: string;
   };
+  borrowerName?: string | null;
+  borrowerEmail?: string | null;
+  borrowerImage?: string | null;
   status: "active" | "returned";
   borrowedAt: string;
+  expectedReturnAt: string | null;
   returnedAt: string | null;
 };
 

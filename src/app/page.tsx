@@ -1,6 +1,7 @@
 import { FeaturedBooks } from "@/components/books/featured-books";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { HomeSlider } from "@/components/books/home-slider";
 
 const readingNotes = [
   {
@@ -23,6 +24,7 @@ const readingNotes = [
 export default function Home() {
   return (
     <main>
+      <HomeSlider />
       <section className="relative overflow-hidden border-b border-line">
         <div
           aria-hidden="true"
@@ -151,12 +153,43 @@ export default function Home() {
       <section className="py-20 sm:py-24" id="discover">
         <Container>
           <SectionHeading
-            eyebrow="A few good places to start"
-            title="Stories for your kind of day"
-            description="A small collection of thoughtful reads for curious minds and slow afternoons."
+            eyebrow="New arrivals"
+            title="Fresh stories from the shelves"
+            description="The latest six books shared by readers in the BookNook community."
           />
           <div className="mt-10">
             <FeaturedBooks />
+          </div>
+          <div className="mt-10 text-center">
+            <Link
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-brand px-6 py-3 text-sm font-semibold text-brand transition hover:bg-brand hover:text-white"
+              href="/books"
+            >
+              See All Books
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-y border-line py-20 sm:py-24">
+        <Container>
+          <SectionHeading
+            eyebrow="How the nook works"
+            title="From shelf to story"
+            description="A simple, community-minded way to share books and keep every copy accounted for."
+          />
+          <div className="mt-10 grid gap-5 sm:grid-cols-3">
+            {[
+              ["01", "Add your book", "Create a shelf entry and share its cover and details."],
+              ["02", "Choose your copies", "Set sharing and the number of available copies."],
+              ["03", "Lend and return", "Readers borrow safely and return copies to your shelf."],
+            ].map(([number, title, description]) => (
+              <article className="rounded-3xl border border-line bg-white p-6" key={number}>
+                <p className="text-sm font-medium text-accent">{number}</p>
+                <h3 className="mt-4 text-lg font-semibold text-brand-dark">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted">{description}</p>
+              </article>
+            ))}
           </div>
         </Container>
       </section>
@@ -193,3 +226,4 @@ export default function Home() {
     </main>
   );
 }
+import Link from "next/link";

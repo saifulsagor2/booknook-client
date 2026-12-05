@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import { Container } from "@/components/ui/container";
 import { borrowBook } from "@/lib/borrows";
 import { getCatalogBook, type Book } from "@/lib/books";
+import { authClient } from "@/lib/auth-client";
+import { toast } from "sonner";
 
 type BookDetailsProps = {
   bookId: string;
@@ -17,6 +19,7 @@ export function BookDetails({ bookId }: BookDetailsProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const { data: session } = authClient.useSession();
 
   useEffect(() => {
     let isMounted = true;
@@ -62,11 +65,17 @@ export function BookDetails({ bookId }: BookDetailsProps) {
       );
       setIsModalOpen(false);
       setNotice("This book is now in My Borrows.");
+      toast.success("Book borrowed successfully.");
     } catch (borrowError) {
       setError(
         borrowError instanceof Error
           ? borrowError.message
           : "The book could not be borrowed. Please try again.",
+      );
+      toast.error(
+        borrowError instanceof Error
+          ? borrowError.message
+          : "The book could not be borrowed.",
       );
     } finally {
       setIsBorrowing(false);
@@ -94,6 +103,13 @@ export function BookDetails({ bookId }: BookDetailsProps) {
         ) : book ? (
           <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
             <article className="rounded-3xl border border-line bg-white p-6 shadow-[0_24px_70px_-48px_rgba(32,43,37,0.35)] sm:p-9">
+              {book.image && (
+                <img
+                  alt={`Cover of ${book.title}`}
+                  className="mb-6 aspect-[4/5] w-full max-w-xs rounded-2xl object-cover"
+                  src={book.image}
+                />
+              )}
               <span className="rounded-full bg-[#e9eee5] px-3 py-1 text-xs font-medium text-brand">
                 {book.category}
               </span>
@@ -101,6 +117,12 @@ export function BookDetails({ bookId }: BookDetailsProps) {
                 {book.title}
               </h1>
               <p className="mt-2 text-base text-muted">by {book.author}</p>
+              {(book.ownerName || book.ownerEmail) && (
+                <p className="mt-3 text-sm text-muted">
+                  Shared by {book.ownerName || "a verified reader"}
+                  {book.ownerEmail ? ` (${book.ownerEmail})` : ""}
+                </p>
+              )}
               {book.description && (
                 <p className="mt-7 border-t border-line pt-6 leading-7 text-muted">
                   {book.description}
@@ -114,7 +136,7 @@ export function BookDetails({ bookId }: BookDetailsProps) {
               </p>
               <p className="mt-3 text-2xl font-semibold text-brand-dark">
                 {book.availableCopies === 0
-                  ? "No copies available"
+                  ? "Not Available"
                   : `${book.availableCopies} ${book.availableCopies === 1 ? "copy" : "copies"}`}
               </p>
               <p className="mt-2 text-sm leading-6 text-muted">
@@ -137,7 +159,7 @@ export function BookDetails({ bookId }: BookDetailsProps) {
                   onClick={() => setIsModalOpen(true)}
                   type="button"
                 >
-                  {book.availableCopies === 0 ? "Unavailable" : "Borrow this book"}
+                  {book.availableCopies === 0 ? "Not Available" : "Borrow this book"}
                 </button>
               ) : (
                 <p className="mt-6 rounded-xl bg-white px-4 py-3 text-sm text-muted">
@@ -171,6 +193,20 @@ export function BookDetails({ bookId }: BookDetailsProps) {
               You are borrowing one available copy of <strong>{book.title}</strong> by{" "}
               {book.author}. It will be added to your My Borrows list.
             </p>
+            <dl className="mt-5 grid gap-3 rounded-xl bg-[#f8f7f2] p-4 text-sm sm:grid-cols-2">
+              <div>
+                <dt className="text-muted">Borrower</dt>
+                <dd className="mt-1 font-medium text-brand-dark">
+                  {session?.user.name || "Signed-in reader"}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-muted">Email</dt>
+                <dd className="mt-1 break-all font-medium text-brand-dark">
+                  {session?.user.email || ""}
+                </dd>
+              </div>
+            </dl>
             <p className="mt-4 rounded-xl bg-[#f0f1e9] px-4 py-3 text-sm text-brand-dark">
               {book.availableCopies} {book.availableCopies === 1 ? "copy" : "copies"} available
             </p>

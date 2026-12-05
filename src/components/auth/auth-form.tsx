@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { authClient } from "@/lib/auth-client";
 import { PasswordInput } from "@/components/ui/password-input";
+import { toast } from "sonner";
 
 type AuthFormProps = {
   mode: "login" | "register";
@@ -30,6 +31,19 @@ function getCallbackPath() {
   }
 }
 
+function validatePasswordStrength(password: string) {
+  if (password.length < 6) {
+    return "Password must be at least 6 characters.";
+  }
+  if (!/[A-Z]/.test(password)) {
+    return "Password must contain at least one uppercase letter.";
+  }
+  if (!/[a-z]/.test(password)) {
+    return "Password must contain at least one lowercase letter.";
+  }
+  return null;
+}
+
 export function AuthForm({ mode }: AuthFormProps) {
   const router = useRouter();
   const isRegister = mode === "register";
@@ -40,6 +54,7 @@ export function AuthForm({ mode }: AuthFormProps) {
   const showError = (errorMessage: string) => {
     setMessageType("error");
     setMessage(errorMessage);
+    toast.error(errorMessage);
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -54,8 +69,14 @@ export function AuthForm({ mode }: AuthFormProps) {
 
     if (isRegister) {
       const name = String(formData.get("name")).trim();
+      const photoUrl = String(formData.get("photoUrl")).trim();
       const confirmPassword = String(formData.get("confirmPassword"));
 
+      const passwordError = validatePasswordStrength(password);
+      if (passwordError) {
+        showError(passwordError);
+        return;
+      }
       if (password !== confirmPassword) {
         showError("Your passwords do not match.");
         return;
@@ -67,6 +88,7 @@ export function AuthForm({ mode }: AuthFormProps) {
           name,
           email,
           password,
+          image: photoUrl || undefined,
           callbackURL,
         });
         if (error) {
@@ -75,8 +97,11 @@ export function AuthForm({ mode }: AuthFormProps) {
         }
 
         setMessageType("success");
-        setMessage("Your account is ready. Taking you there…");
-        router.replace(callbackPath);
+        setMessage("Your account is ready. Please log in.");
+        toast.success("Your account is ready. Please log in.");
+        await authClient.signOut();
+        const loginSearch = new URLSearchParams({ callbackURL: callbackPath });
+        router.replace(`/login?${loginSearch.toString()}`);
         router.refresh();
       } catch {
         showError("We couldn't create your account. Please try again.");
@@ -101,6 +126,7 @@ export function AuthForm({ mode }: AuthFormProps) {
 
       setMessageType("success");
       setMessage("Welcome back. Taking you there…");
+      toast.success("Welcome back.");
       router.replace(callbackPath);
       router.refresh();
     } catch {
@@ -186,18 +212,32 @@ export function AuthForm({ mode }: AuthFormProps) {
 
       <form className="space-y-4" onSubmit={handleSubmit}>
         {isRegister && (
-          <label className="block text-sm font-medium text-brand-dark">
-            Name
-            <input
-              autoComplete="name"
-              className="mt-2 min-h-12 w-full rounded-xl border border-line bg-[#fcfcfa] px-4 font-normal outline-none transition placeholder:text-[#9aa39b] focus:border-brand focus:ring-2 focus:ring-brand/15"
-              maxLength={80}
-              minLength={2}
-              name="name"
-              placeholder="Your name"
-              required
-            />
-          </label>
+          <>
+            <label className="block text-sm font-medium text-brand-dark">
+              Name
+              <input
+                autoComplete="name"
+                className="mt-2 min-h-12 w-full rounded-xl border border-line bg-[#fcfcfa] px-4 font-normal outline-none transition placeholder:text-[#9aa39b] focus:border-brand focus:ring-2 focus:ring-brand/15"
+                maxLength={80}
+                minLength={2}
+                name="name"
+                placeholder="Your name"
+                required
+              />
+            </label>
+            <label className="block text-sm font-medium text-brand-dark">
+              Photo URL
+              <input
+                autoComplete="photo"
+                className="mt-2 min-h-12 w-full rounded-xl border border-line bg-[#fcfcfa] px-4 font-normal outline-none transition placeholder:text-[#9aa39b] focus:border-brand focus:ring-2 focus:ring-brand/15"
+                maxLength={2048}
+                name="photoUrl"
+                placeholder="https://example.com/your-photo.jpg"
+                type="url"
+                required
+              />
+            </label>
+          </>
         )}
         <label className="block text-sm font-medium text-brand-dark">
           Email
@@ -222,9 +262,9 @@ export function AuthForm({ mode }: AuthFormProps) {
             autoComplete={isRegister ? "new-password" : "current-password"}
             id="password"
             maxLength={128}
-            minLength={8}
+            minLength={6}
             name="password"
-            placeholder="At least 8 characters"
+            placeholder="At least 6 characters with upper and lower case"
             required
             visibilityLabel="password"
           />
@@ -241,7 +281,7 @@ export function AuthForm({ mode }: AuthFormProps) {
               autoComplete="new-password"
               id="confirmPassword"
               maxLength={128}
-              minLength={8}
+              minLength={6}
               name="confirmPassword"
               placeholder="Enter your password again"
               required
@@ -261,6 +301,16 @@ export function AuthForm({ mode }: AuthFormProps) {
           >
             {message}
           </p>
+        )}
+
+        {!isRegister && (
+          <button
+            className="block text-sm font-medium text-brand underline-offset-4 hover:underline"
+            onClick={() => showError("Password recovery is not configured for this demo.")}
+            type="button"
+          >
+            Forget password?
+          </button>
         )}
 
         <button

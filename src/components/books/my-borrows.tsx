@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Container } from "@/components/ui/container";
 import { getBorrows, returnBook, type Borrow } from "@/lib/borrows";
+import { toast } from "sonner";
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(
@@ -53,11 +54,17 @@ export function MyBorrows() {
       setBorrows((current) =>
         current.map((item) => (item.id === returned.id ? returned : item)),
       );
+      toast.success("Book returned successfully.");
     } catch (returnError) {
       setError(
         returnError instanceof Error
           ? returnError.message
           : "The book could not be returned. Please try again.",
+      );
+      toast.error(
+        returnError instanceof Error
+          ? returnError.message
+          : "The book could not be returned.",
       );
     } finally {
       setReturningId(null);
@@ -112,60 +119,74 @@ export function MyBorrows() {
             </Link>
           </div>
         ) : (
-          <div className="mt-10 grid gap-5 lg:grid-cols-2">
-            {borrows.map((borrow) => (
-              <article
-                className="rounded-3xl border border-line bg-white p-6 shadow-[0_24px_70px_-48px_rgba(32,43,37,0.35)] sm:p-7"
-                key={borrow.id}
-              >
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div>
-                    <span className="rounded-full bg-[#e9eee5] px-3 py-1 text-xs font-medium text-brand">
-                      {borrow.book.category}
-                    </span>
-                    <h2 className="mt-4 text-xl font-semibold tracking-[-0.02em] text-brand-dark">
-                      {borrow.book.title}
-                    </h2>
-                    <p className="mt-1 text-sm text-muted">by {borrow.book.author}</p>
-                  </div>
-                  <span
-                    className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                      borrow.status === "active"
-                        ? "bg-[#e9f2e9] text-brand"
-                        : "bg-[#f0f1e9] text-muted"
-                    }`}
-                  >
-                    {borrow.status === "active" ? "Borrowed" : "Returned"}
-                  </span>
-                </div>
-                <dl className="mt-5 grid gap-3 border-t border-line pt-4 text-sm sm:grid-cols-2">
-                  <div>
-                    <dt className="text-muted">Borrowed</dt>
-                    <dd className="mt-1 font-medium text-brand-dark">
+          <div className="mt-10 overflow-x-auto rounded-3xl border border-line bg-white">
+            <table className="w-full min-w-[900px] border-collapse text-left text-sm">
+              <thead className="border-b border-line bg-[#f8f7f2] text-xs uppercase tracking-[0.12em] text-muted">
+                <tr>
+                  <th className="px-5 py-4">Book</th>
+                  <th className="px-5 py-4">User email</th>
+                  <th className="px-5 py-4">Borrow date</th>
+                  <th className="px-5 py-4">Expected return</th>
+                  <th className="px-5 py-4">Actual return</th>
+                  <th className="px-5 py-4">Status</th>
+                  <th className="px-5 py-4">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {borrows.map((borrow) => (
+                  <tr className="border-b border-line last:border-b-0" key={borrow.id}>
+                    <td className="px-5 py-4">
+                      <div className="flex items-center gap-3">
+                        {borrow.book.image ? (
+                          <img
+                            alt=""
+                            className="h-16 w-12 rounded-lg object-cover"
+                            src={borrow.book.image}
+                          />
+                        ) : (
+                          <span className="grid h-16 w-12 place-items-center rounded-lg bg-[#f0f1e9] text-[10px] text-muted">
+                            No cover
+                          </span>
+                        )}
+                        <div>
+                          <p className="font-semibold text-brand-dark">{borrow.book.title}</p>
+                          <p className="mt-1 text-xs text-muted">{borrow.book.author}</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-5 py-4 text-muted">
+                      {borrow.borrowerEmail || "Signed-in reader"}
+                    </td>
+                    <td className="px-5 py-4 text-muted">
                       {formatDate(borrow.borrowedAt)}
-                    </dd>
-                  </div>
-                  {borrow.returnedAt && (
-                    <div>
-                      <dt className="text-muted">Returned</dt>
-                      <dd className="mt-1 font-medium text-brand-dark">
-                        {formatDate(borrow.returnedAt)}
-                      </dd>
-                    </div>
-                  )}
-                </dl>
-                {borrow.status === "active" && (
-                  <button
-                    className="mt-6 min-h-11 rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-brand transition hover:border-brand disabled:cursor-not-allowed disabled:opacity-60"
-                    disabled={returningId === borrow.id}
-                    onClick={() => void handleReturn(borrow)}
-                    type="button"
-                  >
-                    {returningId === borrow.id ? "Returning..." : "Return book"}
-                  </button>
-                )}
-              </article>
-            ))}
+                    </td>
+                    <td className="px-5 py-4 text-muted">
+                      {borrow.expectedReturnAt ? formatDate(borrow.expectedReturnAt) : "7 days"}
+                    </td>
+                    <td className="px-5 py-4 text-muted">
+                      {borrow.returnedAt ? formatDate(borrow.returnedAt) : "—"}
+                    </td>
+                    <td className="px-5 py-4">
+                      <span className="rounded-full bg-[#e9f2e9] px-3 py-1 text-xs font-semibold text-brand">
+                        {borrow.status === "active" ? "Borrowed" : "Returned"}
+                      </span>
+                    </td>
+                    <td className="px-5 py-4">
+                      {borrow.status === "active" && (
+                        <button
+                          className="min-h-10 rounded-full border border-line px-4 py-2 text-sm font-semibold text-brand transition hover:border-brand disabled:cursor-not-allowed disabled:opacity-60"
+                          disabled={returningId === borrow.id}
+                          onClick={() => void handleReturn(borrow)}
+                          type="button"
+                        >
+                          {returningId === borrow.id ? "Returning..." : "Return Book"}
+                        </button>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         )}
       </Container>

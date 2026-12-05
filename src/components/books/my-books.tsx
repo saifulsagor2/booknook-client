@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { BookForm } from "@/components/books/book-form";
 import { Container } from "@/components/ui/container";
 import { getBooks, removeBook, updateBook, type Book, type BookInput } from "@/lib/books";
+import { toast } from "sonner";
 
 export function MyBooks() {
   const [books, setBooks] = useState<Book[]>([]);
@@ -50,6 +51,7 @@ export function MyBooks() {
     );
     setEditingBookId(null);
     setNotice("Book updated.");
+    toast.success("Book updated successfully.");
   };
 
   const handleDelete = async (book: Book) => {
@@ -60,6 +62,7 @@ export function MyBooks() {
       await removeBook(book.id);
       setBooks((currentBooks) => currentBooks.filter((item) => item.id !== book.id));
       setNotice("Book removed from your shelf.");
+      toast.success("Book removed successfully.");
     } catch (deleteError) {
       setError(
         deleteError instanceof Error
@@ -136,7 +139,9 @@ export function MyBooks() {
                       author: book.author,
                       category: book.category,
                       description: book.description,
+                      image: book.image,
                       availableCopies: book.availableCopies,
+                      totalCopies: book.totalCopies,
                       isShared: book.isShared,
                     }}
                     onCancel={() => setEditingBookId(null)}
@@ -145,6 +150,13 @@ export function MyBooks() {
                   />
                 ) : (
                   <>
+                    {book.image && (
+                      <img
+                        alt={`Cover of ${book.title}`}
+                        className="mb-5 aspect-[4/5] w-full max-w-[14rem] rounded-2xl object-cover"
+                        src={book.image}
+                      />
+                    )}
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div>
                         <span className="rounded-full bg-[#e9eee5] px-3 py-1 text-xs font-medium text-brand">
