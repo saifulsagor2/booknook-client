@@ -48,7 +48,7 @@ export function HomeSlider() {
                   >
                     {slide.title}
                   </motion.h1>
-                  <p className="mt-5 max-w-xl text-lg leading-8 text-muted">
+                  <p className="mt-5 max-w-xl text-lg leading-8 text-muted-foreground dark:text-[#53615a]">
                     {slide.description}
                   </p>
                   <Link

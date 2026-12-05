@@ -187,7 +187,7 @@ export function BookForm({
               src={imagePreview}
             />
           ) : (
-            <div className="grid aspect-[4/5] w-full place-items-center rounded-xl bg-[#f0f1e9] text-xs text-muted">
+            <div className="grid aspect-[4/5] w-full place-items-center rounded-xl bg-[#f0f1e9] text-xs text-muted-foreground">
               Cover preview
             </div>
           )}
@@ -196,21 +196,21 @@ export function BookForm({
           Book image
           <input
             accept="image/jpeg,image/png,image/webp"
-            className="mt-2 block w-full text-sm text-muted file:mr-4 file:rounded-full file:border-0 file:bg-brand file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white"
+            className="mt-2 block w-full text-sm text-muted-foreground file:mr-4 file:rounded-full file:border-0 file:bg-brand file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white"
             disabled={isUploading || isSubmitting}
             name="image"
             onChange={(event) => void handleImageChange(event)}
             type="file"
           />
           {isUploading && (
-            <span className="mt-3 block text-xs text-muted">
+            <span className="mt-3 block text-xs text-muted-foreground">
               Uploading image… {uploadProgress}%
             </span>
           )}
         </label>
       </div>
       <label className="block text-sm font-medium text-brand-dark">
-        Description <span className="font-normal text-muted">(optional)</span>
+        Description <span className="font-normal text-muted-foreground">(optional)</span>
         <textarea
           className={`${fieldClassName} min-h-32 resize-y py-3`}
           maxLength={1200}
@@ -229,7 +229,7 @@ export function BookForm({
           />
           <span>
             Share in the borrow catalog
-            <span className="mt-1 block font-normal leading-6 text-muted">
+            <span className="mt-1 block font-normal leading-6 text-muted-foreground">
               Your book stays private unless you enable sharing.
             </span>
           </span>

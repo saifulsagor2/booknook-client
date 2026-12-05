@@ -76,18 +76,18 @@ export function MyBorrows() {
       <Container>
         <header className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand dark:text-emerald-300">
               Your reading history
             </p>
-            <h1 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-brand-dark sm:text-4xl">
+            <h1 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-brand-dark dark:text-foreground sm:text-4xl">
               My Borrows
             </h1>
-            <p className="mt-4 max-w-xl leading-7 text-muted">
+            <p className="mt-4 max-w-xl leading-7 text-muted-foreground">
               Keep track of books you have borrowed and return them when you are done.
             </p>
           </div>
           <Link
-            className="inline-flex min-h-11 items-center justify-center rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-brand transition hover:border-brand"
+            className="inline-flex min-h-11 items-center justify-center rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-brand transition hover:border-brand dark:text-emerald-300"
             href="/catalog"
           >
             Browse shared books
@@ -100,7 +100,7 @@ export function MyBorrows() {
           </p>
         )}
         {isLoading ? (
-          <p aria-live="polite" className="mt-10 text-muted">
+          <p aria-live="polite" className="mt-10 text-muted-foreground">
             Loading your borrows...
           </p>
         ) : error && borrows.length === 0 ? null : borrows.length === 0 ? (
@@ -108,7 +108,7 @@ export function MyBorrows() {
             <h2 className="text-xl font-semibold text-brand-dark">
               No borrowed books yet
             </h2>
-            <p className="mt-3 text-sm leading-6 text-muted">
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">
               Browse the shared catalog to find your next read.
             </p>
             <Link
@@ -121,7 +121,7 @@ export function MyBorrows() {
         ) : (
           <div className="mt-10 overflow-x-auto rounded-3xl border border-line bg-white">
             <table className="w-full min-w-[900px] border-collapse text-left text-sm">
-              <thead className="border-b border-line bg-[#f8f7f2] text-xs uppercase tracking-[0.12em] text-muted">
+              <thead className="border-b border-line bg-[#f8f7f2] text-xs uppercase tracking-[0.12em] text-muted-foreground">
                 <tr>
                   <th className="px-5 py-4">Book</th>
                   <th className="px-5 py-4">User email</th>
@@ -144,26 +144,26 @@ export function MyBorrows() {
                             src={borrow.book.image}
                           />
                         ) : (
-                          <span className="grid h-16 w-12 place-items-center rounded-lg bg-[#f0f1e9] text-[10px] text-muted">
+                          <span className="grid h-16 w-12 place-items-center rounded-lg bg-[#f0f1e9] text-[10px] text-muted-foreground">
                             No cover
                           </span>
                         )}
                         <div>
                           <p className="font-semibold text-brand-dark">{borrow.book.title}</p>
-                          <p className="mt-1 text-xs text-muted">{borrow.book.author}</p>
+                          <p className="mt-1 text-xs text-muted-foreground">{borrow.book.author}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-5 py-4 text-muted">
+                    <td className="px-5 py-4 text-muted-foreground">
                       {borrow.borrowerEmail || "Signed-in reader"}
                     </td>
-                    <td className="px-5 py-4 text-muted">
+                    <td className="px-5 py-4 text-muted-foreground">
                       {formatDate(borrow.borrowedAt)}
                     </td>
-                    <td className="px-5 py-4 text-muted">
+                    <td className="px-5 py-4 text-muted-foreground">
                       {borrow.expectedReturnAt ? formatDate(borrow.expectedReturnAt) : "7 days"}
                     </td>
-                    <td className="px-5 py-4 text-muted">
+                    <td className="px-5 py-4 text-muted-foreground">
                       {borrow.returnedAt ? formatDate(borrow.returnedAt) : "—"}
                     </td>
                     <td className="px-5 py-4">

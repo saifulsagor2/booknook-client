@@ -152,12 +152,12 @@ export function SiteNavbar() {
               <p className="font-semibold text-brand-dark">
                 {session.user.name || "BookNook reader"}
               </p>
-              <p className="mt-1 break-all text-xs text-muted">
+              <p className="mt-1 break-all text-xs text-muted-foreground">
                 {session.user.email}
               </p>
             </div>
             <Link
-              className="rounded-full px-3 py-2 text-sm font-medium text-muted hover:bg-[#edf0e9] hover:text-brand"
+              className="rounded-full px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-[#edf0e9] hover:text-brand"
               href="/add-book"
             >
               Add Book
@@ -186,13 +186,13 @@ export function SiteNavbar() {
         )}
       </div>
       <Link
-        className="rounded-full px-3 py-2 text-sm font-medium text-muted hover:bg-[#edf0e9] hover:text-brand"
+        className="rounded-full px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-[#edf0e9] hover:text-brand"
         href="/my-books"
       >
         My books
       </Link>
       <Link
-        className="rounded-full px-3 py-2 text-sm font-medium text-muted hover:bg-[#edf0e9] hover:text-brand"
+        className="rounded-full px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-[#edf0e9] hover:text-brand"
         href="/my-borrows"
       >
         My borrows
@@ -201,7 +201,7 @@ export function SiteNavbar() {
   ) : (
     <>
       <Link
-        className="rounded-full px-3 py-2 text-sm font-medium text-muted transition hover:text-brand"
+        className="rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition hover:text-brand"
         href="/login"
       >
         Log in
@@ -228,7 +228,7 @@ export function SiteNavbar() {
             <span className="block text-lg font-semibold leading-tight tracking-[-0.04em] text-brand-dark">
               BookNook
             </span>
-            <span className="hidden text-[10px] font-medium uppercase tracking-[0.18em] text-muted sm:block">
+            <span className="hidden text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground sm:block">
               find your next favorite
             </span>
           </span>
@@ -246,7 +246,7 @@ export function SiteNavbar() {
         <nav aria-label="Main navigation" className="hidden items-center gap-3 lg:flex">
           {navigation.map((item) => (
             <Link
-              className="text-sm font-medium text-muted transition hover:text-brand"
+              className="text-sm font-medium text-muted-foreground transition hover:text-brand"
               href={item.href}
               key={item.label}
             >
@@ -254,7 +254,7 @@ export function SiteNavbar() {
             </Link>
           ))}
           {isPending ? (
-            <span aria-live="polite" className="text-sm text-muted">
+            <span aria-live="polite" className="text-sm text-muted-foreground">
               Checking session…
             </span>
           ) : (
@@ -353,14 +353,14 @@ export function SiteNavbar() {
               </>
             )}
             {isPending ? (
-              <p aria-live="polite" className="px-4 py-3 text-sm text-muted">
+              <p aria-live="polite" className="px-4 py-3 text-sm text-muted-foreground">
                 Checking session…
               </p>
             ) : session ? (
               <>
                 <div className="px-4 py-3">
                   <p className="font-semibold text-brand-dark">{session.user.name}</p>
-                  <p className="mt-1 text-sm text-muted">{session.user.email}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{session.user.email}</p>
                 </div>
                 <Link
                   className="rounded-xl px-4 py-3 text-sm font-medium text-foreground hover:bg-[#f0f1e9]"

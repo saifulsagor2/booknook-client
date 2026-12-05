@@ -79,13 +79,13 @@ export function MyBooks() {
       <Container>
         <header className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand dark:text-emerald-300">
               Your reading space
             </p>
-            <h1 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-brand-dark sm:text-4xl">
+            <h1 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-brand-dark dark:text-foreground sm:text-4xl">
               My books
             </h1>
-            <p className="mt-4 max-w-xl leading-7 text-muted">
+            <p className="mt-4 max-w-xl leading-7 text-muted-foreground">
               Keep your favorite reads together and update your shelf whenever you like.
             </p>
           </div>
@@ -109,13 +109,13 @@ export function MyBooks() {
         )}
 
         {isLoading ? (
-          <p aria-live="polite" className="mt-10 text-muted">
+          <p aria-live="polite" className="mt-10 text-muted-foreground">
             Loading your books...
           </p>
         ) : books.length === 0 && !error ? (
           <div className="mt-10 rounded-3xl border border-line bg-white p-8 text-center sm:p-12">
             <h2 className="text-xl font-semibold text-brand-dark">Your shelf is waiting</h2>
-            <p className="mt-3 text-sm leading-6 text-muted">
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">
               Add a book to start building your personal collection.
             </p>
             <Link
@@ -165,8 +165,8 @@ export function MyBooks() {
                         <h2 className="mt-4 text-xl font-semibold tracking-[-0.02em] text-brand-dark">
                           {book.title}
                         </h2>
-                        <p className="mt-1 text-sm text-muted">by {book.author}</p>
-                        <p className="mt-3 text-xs font-medium text-muted">
+                        <p className="mt-1 text-sm text-muted-foreground">by {book.author}</p>
+                        <p className="mt-3 text-xs font-medium text-muted-foreground">
                           {book.isShared
                             ? `Shared in catalog · ${book.availableCopies} available`
                             : "Private · not in the borrow catalog"}
@@ -199,7 +199,7 @@ export function MyBooks() {
                       </div>
                     </div>
                     {book.description && (
-                      <p className="mt-5 border-t border-line pt-4 text-sm leading-6 text-muted">
+                      <p className="mt-5 border-t border-line pt-4 text-sm leading-6 text-muted-foreground">
                         {book.description}
                       </p>
                     )}

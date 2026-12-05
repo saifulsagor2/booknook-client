@@ -32,7 +32,7 @@ export function FeaturedBooks() {
     );
   }
   if (books.length === 0) {
-    return <p className="text-sm text-muted">Loading new arrivals...</p>;
+    return <p className="text-sm text-muted-foreground">Loading new arrivals...</p>;
   }
   return (
     <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">

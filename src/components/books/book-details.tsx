@@ -86,14 +86,14 @@ export function BookDetails({ bookId }: BookDetailsProps) {
     <main className="flex-1 py-14 sm:py-20">
       <Container>
         <Link
-          className="text-sm font-semibold text-brand underline-offset-4 hover:underline"
+          className="text-sm font-semibold text-brand underline-offset-4 hover:underline dark:text-emerald-300"
           href="/catalog"
         >
           Back to borrow books
         </Link>
 
         {isLoading ? (
-          <p aria-live="polite" className="mt-8 text-muted">
+          <p aria-live="polite" className="mt-8 text-muted-foreground">
             Loading book details...
           </p>
         ) : error && !book ? (
@@ -116,15 +116,15 @@ export function BookDetails({ bookId }: BookDetailsProps) {
               <h1 className="mt-5 text-3xl font-semibold tracking-[-0.04em] text-brand-dark sm:text-4xl">
                 {book.title}
               </h1>
-              <p className="mt-2 text-base text-muted">by {book.author}</p>
+              <p className="mt-2 text-base text-muted-foreground">by {book.author}</p>
               {(book.ownerName || book.ownerEmail) && (
-                <p className="mt-3 text-sm text-muted">
+                <p className="mt-3 text-sm text-muted-foreground">
                   Shared by {book.ownerName || "a verified reader"}
                   {book.ownerEmail ? ` (${book.ownerEmail})` : ""}
                 </p>
               )}
               {book.description && (
-                <p className="mt-7 border-t border-line pt-6 leading-7 text-muted">
+                <p className="mt-7 border-t border-line pt-6 leading-7 text-muted-foreground">
                   {book.description}
                 </p>
               )}
@@ -139,7 +139,7 @@ export function BookDetails({ bookId }: BookDetailsProps) {
                   ? "Not Available"
                   : `${book.availableCopies} ${book.availableCopies === 1 ? "copy" : "copies"}`}
               </p>
-              <p className="mt-2 text-sm leading-6 text-muted">
+              <p className="mt-2 text-sm leading-6 text-muted-foreground dark:text-[#53615a]">
                 Borrow one copy at a time. Your loan will appear in My Borrows.
               </p>
               {notice && (
@@ -162,7 +162,7 @@ export function BookDetails({ bookId }: BookDetailsProps) {
                   {book.availableCopies === 0 ? "Not Available" : "Borrow this book"}
                 </button>
               ) : (
-                <p className="mt-6 rounded-xl bg-white px-4 py-3 text-sm text-muted">
+                <p className="mt-6 rounded-xl bg-white px-4 py-3 text-sm text-muted-foreground">
                   This is your shared book.
                 </p>
               )}
@@ -189,19 +189,19 @@ export function BookDetails({ bookId }: BookDetailsProps) {
             >
               Borrow this book?
             </h2>
-            <p className="mt-4 text-sm leading-6 text-muted" id="borrow-confirmation-description">
+            <p className="mt-4 text-sm leading-6 text-muted-foreground" id="borrow-confirmation-description">
               You are borrowing one available copy of <strong>{book.title}</strong> by{" "}
               {book.author}. It will be added to your My Borrows list.
             </p>
             <dl className="mt-5 grid gap-3 rounded-xl bg-[#f8f7f2] p-4 text-sm sm:grid-cols-2">
               <div>
-                <dt className="text-muted">Borrower</dt>
+                <dt className="text-muted-foreground">Borrower</dt>
                 <dd className="mt-1 font-medium text-brand-dark">
                   {session?.user.name || "Signed-in reader"}
                 </dd>
               </div>
               <div>
-                <dt className="text-muted">Email</dt>
+                <dt className="text-muted-foreground">Email</dt>
                 <dd className="mt-1 break-all font-medium text-brand-dark">
                   {session?.user.email || ""}
                 </dd>

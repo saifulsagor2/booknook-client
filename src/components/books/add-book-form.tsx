@@ -20,18 +20,18 @@ export function AddBookForm() {
       <Container>
         <div className="mb-8">
           <Link
-            className="text-sm font-semibold text-brand underline-offset-4 hover:underline"
+            className="text-sm font-semibold text-brand underline-offset-4 hover:underline dark:text-emerald-300"
             href="/my-books"
           >
             Back to my books
           </Link>
-          <p className="mt-7 text-sm font-semibold uppercase tracking-[0.18em] text-brand">
+          <p className="mt-7 text-sm font-semibold uppercase tracking-[0.18em] text-brand dark:text-emerald-300">
             Your reading space
           </p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-brand-dark sm:text-4xl">
+          <h1 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-brand-dark dark:text-foreground sm:text-4xl">
             Add a book
           </h1>
-          <p className="mt-4 max-w-xl leading-7 text-muted">
+          <p className="mt-4 max-w-xl leading-7 text-muted-foreground">
             Add a favorite to your personal shelf.
           </p>
         </div>

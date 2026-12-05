@@ -168,7 +168,7 @@ export function AuthForm({ mode }: AuthFormProps) {
         <h1 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-brand-dark">
           {isRegister ? "Create your account" : "Sign in to BookNook"}
         </h1>
-        <p className="mt-3 text-sm leading-6 text-muted">
+        <p className="mt-3 text-sm leading-6 text-muted-foreground">
           {isRegister
             ? "Save your place and make room for more good stories."
             : "Your next favorite story is right where you left it."}
@@ -204,7 +204,7 @@ export function AuthForm({ mode }: AuthFormProps) {
 
       <div className="my-6 flex items-center gap-4">
         <span className="h-px flex-1 bg-line" />
-        <span className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
+        <span className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
           or use email
         </span>
         <span className="h-px flex-1 bg-line" />
@@ -326,7 +326,7 @@ export function AuthForm({ mode }: AuthFormProps) {
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-muted">
+      <p className="mt-6 text-center text-sm text-muted-foreground">
         {isRegister ? "Already have an account?" : "New to BookNook?"}{" "}
         <Link
           className="font-semibold text-brand underline-offset-4 hover:underline"

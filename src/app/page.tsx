@@ -36,14 +36,14 @@ export default function Home() {
               <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
               A little nook for big imaginations
             </p>
-            <h1 className="text-5xl font-semibold leading-[1.06] tracking-[-0.055em] text-brand-dark sm:text-6xl lg:text-7xl">
+            <h1 className="text-5xl font-semibold leading-[1.06] tracking-[-0.055em] text-brand-dark dark:text-foreground sm:text-6xl lg:text-7xl">
               Stories make
               <br />
-              <span className="font-serif font-normal italic text-brand">
+              <span className="font-serif font-normal italic text-brand dark:text-emerald-300">
                 room for wonder.
               </span>
             </h1>
-            <p className="mt-6 max-w-lg text-lg leading-8 text-muted">
+            <p className="mt-6 max-w-lg text-lg leading-8 text-muted-foreground">
               Find a quieter moment, meet a new favorite, and let the next
               chapter take you somewhere lovely.
             </p>
@@ -56,7 +56,7 @@ export default function Home() {
                 <span aria-hidden="true">→</span>
               </a>
               <a
-                className="inline-flex min-h-12 items-center justify-center rounded-full px-5 py-3 text-sm font-semibold text-brand transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                className="inline-flex min-h-12 items-center justify-center rounded-full px-5 py-3 text-sm font-semibold text-brand transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand dark:text-emerald-300"
                 href="#about"
               >
                 Get to know us
@@ -74,7 +74,7 @@ export default function Home() {
                   J
                 </span>
               </div>
-              <p className="text-sm text-muted">
+              <p className="text-sm text-muted-foreground">
                 Made for readers who love{" "}
                 <span className="font-medium text-foreground">getting lost.</span>
               </p>
@@ -89,7 +89,7 @@ export default function Home() {
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
                     The Sunday shelf
                   </p>
-                  <p className="mt-2 text-sm text-muted">
+                  <p className="mt-2 text-sm text-muted-foreground dark:text-[#53615a]">
                     A good place to begin
                   </p>
                 </div>
@@ -185,9 +185,9 @@ export default function Home() {
               ["03", "Lend and return", "Readers borrow safely and return copies to your shelf."],
             ].map(([number, title, description]) => (
               <article className="rounded-3xl border border-line bg-white p-6" key={number}>
-                <p className="text-sm font-medium text-accent">{number}</p>
+                <p className="text-sm font-medium text-brand">{number}</p>
                 <h3 className="mt-4 text-lg font-semibold text-brand-dark">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted">{description}</p>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
               </article>
             ))}
           </div>
@@ -210,11 +210,11 @@ export default function Home() {
             <div className="grid gap-8 sm:grid-cols-3">
               {readingNotes.map((note) => (
                 <article key={note.number} className="border-t border-[#cbd3c5] pt-5">
-                  <p className="text-sm font-medium text-accent">{note.number}</p>
+                  <p className="text-sm font-medium text-brand">{note.number}</p>
                   <h3 className="mt-4 text-lg font-semibold text-brand-dark">
                     {note.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-6 text-muted">
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground dark:text-[#53615a]">
                     {note.description}
                   </p>
                 </article>

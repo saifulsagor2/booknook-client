@@ -22,7 +22,7 @@ export function PasswordInput({
       <button
         aria-label={`${isVisible ? "Hide" : "Show"} ${visibilityLabel}`}
         aria-pressed={isVisible}
-        className="absolute inset-y-0 right-1 flex w-10 items-center justify-center rounded-lg text-muted transition hover:text-brand-dark focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand"
+        className="absolute inset-y-0 right-1 flex w-10 items-center justify-center rounded-lg text-muted-foreground transition hover:text-brand-dark focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand"
         onClick={() => setIsVisible((visible) => !visible)}
         title={`${isVisible ? "Hide" : "Show"} ${visibilityLabel}`}
         type="button"

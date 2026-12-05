@@ -41,13 +41,13 @@ export function BookCatalog() {
   return (
     <main className="flex-1 py-14 sm:py-20">
       <Container>
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand dark:text-emerald-300">
           Shared by readers
         </p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-brand-dark sm:text-4xl">
+        <h1 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-brand-dark dark:text-foreground sm:text-4xl">
           Borrow books
         </h1>
-        <p className="mt-4 max-w-xl leading-7 text-muted">
+        <p className="mt-4 max-w-xl leading-7 text-muted-foreground">
           Explore books that readers have chosen to share with the community.
         </p>
 
@@ -57,7 +57,7 @@ export function BookCatalog() {
           </p>
         )}
         {isLoading ? (
-          <p aria-live="polite" className="mt-10 text-muted">
+          <p aria-live="polite" className="mt-10 text-muted-foreground">
             Loading shared books...
           </p>
         ) : error && books.length === 0 ? null : books.length === 0 ? (
@@ -65,7 +65,7 @@ export function BookCatalog() {
             <h2 className="text-xl font-semibold text-brand-dark">
               No books have been shared yet
             </h2>
-            <p className="mt-3 text-sm leading-6 text-muted">
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">
               Add a book to your shelf and opt in to share it with other readers.
             </p>
           </div>
@@ -83,7 +83,7 @@ export function BookCatalog() {
                     src={book.image}
                   />
                 ) : (
-                  <div className="mb-5 grid aspect-[4/5] w-full place-items-center rounded-2xl bg-[#f0f1e9] text-sm text-muted">
+                  <div className="mb-5 grid aspect-[4/5] w-full place-items-center rounded-2xl bg-[#f0f1e9] text-sm text-muted-foreground">
                     No cover image
                   </div>
                 )}
@@ -93,14 +93,14 @@ export function BookCatalog() {
                 <h2 className="mt-4 text-xl font-semibold tracking-[-0.02em] text-brand-dark">
                   {book.title}
                 </h2>
-                <p className="mt-1 text-sm text-muted">by {book.author}</p>
+                <p className="mt-1 text-sm text-muted-foreground">by {book.author}</p>
                 {book.description && (
-                  <p className="mt-4 line-clamp-3 text-sm leading-6 text-muted">
+                  <p className="mt-4 line-clamp-3 text-sm leading-6 text-muted-foreground">
                     {book.description}
                   </p>
                 )}
                 <div className="mt-auto flex items-center justify-between gap-3 pt-6">
-                  <span className="text-sm font-medium text-muted">
+                  <span className="text-sm font-medium text-muted-foreground">
                     {book.availableCopies === 0
                       ? "Not Available"
                       : `${book.availableCopies} available`}
