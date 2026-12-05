@@ -45,9 +45,29 @@ export function validatePasswordStrength(password: string) {
 
 const globalAuth = globalThis as typeof globalThis & {
   __booknookAuthClient?: MongoClient;
+  __booknookAuthConnection?: Promise<MongoClient>;
   __booknookAuthDatabase?: ReturnType<MongoClient["db"]>;
   __booknookAuth?: Auth<BetterAuthOptions>;
 };
+
+export function connectAuthDatabase() {
+  const client = globalAuth.__booknookAuthClient;
+  if (!client) {
+    throw new Error("BetterAuth MongoDB client is not initialized.");
+  }
+
+  if (!globalAuth.__booknookAuthConnection) {
+    const connection = client.connect().catch((error: unknown) => {
+      if (globalAuth.__booknookAuthConnection === connection) {
+        globalAuth.__booknookAuthConnection = undefined;
+      }
+      throw error;
+    });
+    globalAuth.__booknookAuthConnection = connection;
+  }
+
+  return globalAuth.__booknookAuthConnection;
+}
 
 function getAuth() {
   if (globalAuth.__booknookAuth) {
@@ -55,7 +75,9 @@ function getAuth() {
   }
 
   const config = getRequiredEnvironment();
-  const client = globalAuth.__booknookAuthClient ?? new MongoClient(config.mongoUri);
+  const client =
+    globalAuth.__booknookAuthClient ??
+    new MongoClient(config.mongoUri, { maxPoolSize: 10 });
   const database =
     globalAuth.__booknookAuthDatabase ?? client.db(config.mongoDbName);
 
